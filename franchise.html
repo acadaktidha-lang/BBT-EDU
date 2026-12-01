@@ -884,7 +884,7 @@ a:hover>.x-arrow,a:hover .x-arrow{transform:translateX(4px)}
 .k-ds .sp{display:flex;align-items:flex-end;gap:8px}
 .k-ds .sp span{background:color-mix(in srgb,var(--ac) 22%,#fff);border:1px dashed var(--ac);border-radius:6px}
 .k-ds .sp span:nth-child(1){width:16px;height:16px}.k-ds .sp span:nth-child(2){width:24px;height:24px}.k-ds .sp span:nth-child(3){width:32px;height:32px}.k-ds .sp span:nth-child(4){width:48px;height:48px}
-.k-facts{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:56px}
+.k-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:56px}
 .k-fact{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px 22px;display:flex;gap:14px;align-items:center}
 .k-fact .ic{width:46px;height:46px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--ac) 12%,#fff);color:var(--ac)}
 .k-fact b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.3rem;letter-spacing:-.025em;color:var(--ink);line-height:1.1}
@@ -1030,6 +1030,7 @@ a:hover>.x-arrow,a:hover .x-arrow{transform:translateX(4px)}
 @media(max-width:980px){
   .k-hero-grid{grid-template-columns:1fr;gap:48px}
   .k-facts{grid-template-columns:1fr 1fr}
+  .k-facts .k-fact:last-child{grid-column:1/-1}
   .t-plan{grid-template-columns:1fr}
   .k-learns{grid-template-columns:1fr 1fr}
   .k-learn,.k-learns--5 .k-learn:nth-child(-n+3),.k-learns--3 .k-learn{grid-column:auto}
@@ -1196,8 +1197,7 @@ a:hover>.x-arrow,a:hover .x-arrow{transform:translateX(4px)}
     <div class="k-hero-in">
       <nav class="k-crumb" aria-label="Breadcrumb"><a href="about.html">About</a><span>/</span><b>Franchise &middot; Partner programme</b></nav>
       <h1>Bring <span class="x-scrib">BBT<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 14C60 6 140 4 296 10"/></svg></span> to your city.</h1>
-      <p class="k-intro">Open a Big Binary Trainings campus in your city, with our curriculum, our brand, our mentors, and the same four-phase ecosystem already running in Lahore.</p>
-      <p class="k-intro">We've trained 3,000+ students through 07 cohorts. The model works. We're now opening it to operators in second-tier cities across Pakistan, and beyond.</p>
+      <p class="k-intro">Open a Big Binary Trainings campus in your city, with our curriculum, our brand, our mentors, and the same four-phase ecosystem already running in Lahore. We're now opening it to operators in second-tier cities across Pakistan, and beyond.</p>
       <div class="x-cta">
         <a href="#apply" class="x-btn x-btn--ink k-big">Apply to franchise <svg class="x-ico x-arrow" style="width:18px;height:18px;stroke-width:2"><use href="#i-arrow"/></svg></a>
         <a href="#model" class="x-btn x-btn--ghost">Read the model</a>
@@ -1212,10 +1212,9 @@ a:hover>.x-arrow,a:hover .x-arrow{transform:translateX(4px)}
   </div>
   <div class="x-wrap">
     <div class="k-facts">
-      <div class="k-fact k-fact--ink"><span class="ic"><svg class="x-ico"><use href="#i-user"/></svg></span><div><b>3,000+ students</b><span>01 &middot; Proven with</span></div></div>
-      <div class="k-fact"><span class="ic"><svg class="x-ico"><use href="#i-grid"/></svg></span><div><b>04 phases</b><span>02 &middot; Ecosystem</span></div></div>
-      <div class="k-fact"><span class="ic"><svg class="x-ico"><use href="#i-cal"/></svg></span><div><b>5y renewable</b><span>03 &middot; Term</span></div></div>
-      <div class="k-fact"><span class="ic"><svg class="x-ico"><use href="#i-trend"/></svg></span><div><b>12 to 18 months*</b><span>04 &middot; Break even</span></div></div>
+      <div class="k-fact"><span class="ic"><svg class="x-ico"><use href="#i-grid"/></svg></span><div><b>04 phases</b><span>01 &middot; Ecosystem</span></div></div>
+      <div class="k-fact"><span class="ic"><svg class="x-ico"><use href="#i-cal"/></svg></span><div><b>5y renewable</b><span>02 &middot; Term</span></div></div>
+      <div class="k-fact"><span class="ic"><svg class="x-ico"><use href="#i-trend"/></svg></span><div><b>12 to 18 months*</b><span>03 &middot; Break even</span></div></div>
     </div>
     <p class="fr-note">* indicative &middot; depends on city, format &amp; cohort intake</p>
   </div>
@@ -1255,11 +1254,11 @@ a:hover>.x-arrow,a:hover .x-arrow{transform:translateX(4px)}
   <div class="fr-ry"><p><strong>Note on Royalty:</strong> Students' fees are deposited into the BBT designated account. Your franchisee share is transferred to your bank account based on the royalty rate. Government projects through NAVTTC provide additional revenue opportunities.</p><a href="#apply" class="x-btn x-btn--amber">Apply Now <svg class="x-ico x-arrow" style="width:18px;height:18px;stroke-width:2"><use href="#i-arrow"/></svg></a></div>
 </div></section>
 <section data-screen-label="Franchise / Tracks" class="x-sec" style="background:var(--soft);--ac:#D98A07"><div class="x-wrap">
-  <div class="x-th"><div><span class="x-label">Three revenue schools</span><h2 class="x-h2">Six tracks. All market-gap built.</h2></div><div><p class="x-sub">Your franchise delivers all 6 BBT courses, each chosen because qualified applicants are genuinely scarce in that role. Not what was popular three years ago. What the market is missing right now.</p></div></div>
+  <div class="x-th"><div><span class="x-label">Three revenue schools</span><h2 class="x-h2">Seven tracks. All market-gap built.</h2></div><div><p class="x-sub">Your franchise delivers all 7 BBT courses, each chosen because qualified applicants are genuinely scarce in that role. Not what was popular three years ago. What the market is missing right now.</p></div></div>
   <div class="k-mods">
     <article class="k-mod"><div class="top"><span class="nb">Track 01 &middot; Flagship &middot; 14 weeks</span></div><h3>Generative AI + Agentic AI</h3><ul><li><svg class="x-ico"><use href="#i-check"/></svg>LLM Engineering + Prompt Architecture</li><li><svg class="x-ico"><use href="#i-check"/></svg>RAG Systems + Vector Databases</li><li><svg class="x-ico"><use href="#i-check"/></svg>Agentic AI: Tool Use + Multi-Agent</li><li><svg class="x-ico"><use href="#i-check"/></svg>Fine-Tuning + LoRA on Open-Source Models</li><li><svg class="x-ico"><use href="#i-check"/></svg>LLMOps: Deployment + Monitoring</li><li><svg class="x-ico"><use href="#i-check"/></svg>Capstone: Deployed AI Product with Live URL</li></ul></article>
     <article class="k-mod"><div class="top"><span class="nb">Track 02 + 03 &middot; 12 weeks each</span></div><h3>Cloud + MLOps &amp; Odoo ERP Dev</h3><ul><li><svg class="x-ico"><use href="#i-check"/></svg>AWS, Docker, Kubernetes, CI/CD, MLflow</li><li><svg class="x-ico"><use href="#i-check"/></svg>ML Pipeline Automation + Model Monitoring</li><li><svg class="x-ico"><use href="#i-check"/></svg>Odoo Python ORM + Custom Module Dev</li><li><svg class="x-ico"><use href="#i-check"/></svg>QWeb Templates + Owl JS Frontend</li><li><svg class="x-ico"><use href="#i-check"/></svg>ERP Domain: Accounting, Inventory, HR</li><li><svg class="x-ico"><use href="#i-check"/></svg>Odoo API Integrations + Client Implementation</li></ul></article>
-    <article class="k-mod k-mod--ink"><div class="top"><span class="nb" style="color:#FFD27A">Tracks 04 &middot; 05 &middot; 06</span></div><h3>Cyber, UI/UX + Marketing</h3><ul><li><svg class="x-ico" style="color:var(--amber)"><use href="#i-check"/></svg>Cybersecurity: Ethical Hacking, Cloud Security, CEH-Aligned</li><li><svg class="x-ico" style="color:var(--amber)"><use href="#i-check"/></svg>AI-Powered Graphic Design: Figma, UX Research, Design Systems</li><li><svg class="x-ico" style="color:var(--amber)"><use href="#i-check"/></svg>AI-Powered Marketing + Sales: Meta Ads, HubSpot, Tele-Sales</li></ul></article>
+    <article class="k-mod k-mod--ink"><div class="top"><span class="nb" style="color:#FFD27A">Tracks 04 &middot; 05 &middot; 06 &middot; 07</span></div><h3>Cyber, UI/UX, Marketing + E-Com</h3><ul><li><svg class="x-ico" style="color:var(--amber)"><use href="#i-check"/></svg>Cybersecurity: Ethical Hacking, Cloud Security, CEH-Aligned</li><li><svg class="x-ico" style="color:var(--amber)"><use href="#i-check"/></svg>AI-Powered Graphic Design: Figma, UX Research, Design Systems</li><li><svg class="x-ico" style="color:var(--amber)"><use href="#i-check"/></svg>AI-Powered Marketing + Sales: Meta Ads, HubSpot, Tele-Sales</li><li><svg class="x-ico" style="color:var(--amber)"><use href="#i-check"/></svg>AI-Powered E-Commerce: Stores, Marketplaces, AI Automation</li></ul></article>
   </div>
 </div></section>
 <section data-screen-label="Franchise / Revenue" class="x-sec" style="background:#fff;--ac:#D98A07"><div class="x-wrap">
@@ -1357,7 +1356,6 @@ a:hover>.x-arrow,a:hover .x-arrow{transform:translateX(4px)}
   <details><summary>Who hires and pays the mentors?<i></i></summary><div class="a">You hire and employ them; HQ certifies them. We help with sourcing, screening and the certification programme. Standard markets are mostly self-staffed by month 3.</div></details>
   <details><summary>What happens if a partner underperforms?<i></i></summary><div class="a">Quarterly business reviews catch issues early. If a campus persistently misses quality or growth thresholds, we intervene with on-site support before any harder action.</div></details>
   <details><summary>Are international partners welcome?<i></i></summary><div class="a">Yes. GCC and select South Asian markets are open. International terms differ slightly to account for currency &amp; compliance; we walk you through them at discovery.</div></details>
-  <details><summary>Can I franchise just the freestyle side?<i></i></summary><div class="a">Yes. The Starter format is exactly this. Freestyle courses + 2 tracks, smaller footprint, faster ramp. Good entry point for satellite cities.</div></details>
 </div></div></section>
 <section id="apply" data-screen-label="Franchise / Apply" class="x-sec" style="background:var(--soft);padding-top:0;scroll-margin-top:72px"><div class="x-wrap"><div class="fr-ap">
   <div><span class="x-label x-label--light">Express your interest</span><h2 class="x-h2">Start the conversation. Today.</h2>
