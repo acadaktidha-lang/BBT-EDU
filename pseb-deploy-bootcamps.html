@@ -1,0 +1,75 @@
+<!-- BBT-EDITOR:START  (paste this whole block just before </body>) -->
+<style id="ed-style">
+#ed-bar{position:fixed;left:20px;bottom:20px;z-index:2147483600;display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:#0A1422;border-radius:14px;box-shadow:0 14px 40px rgba(10,20,34,.35);font-family:"IBM Plex Mono",monospace}
+#ed-bar button,#ed-hb,#ed-ib button{font:600 12px "IBM Plex Mono",monospace;letter-spacing:.04em;text-transform:uppercase;border:0;border-radius:9px;padding:10px 12px;cursor:pointer;background:#1C3A6B;color:#fff}
+#ed-bar button:hover,#ed-ib button:hover{background:#2a4d8a}
+#ed-bar #ed-tog{background:#F5A623;color:#0A1422}
+#ed-bar .ed-x{display:none}
+html.ed-on #ed-bar .ed-x{display:inline-block}
+#ed-hb,#ed-ib{position:fixed;z-index:2147483601;display:none;background:#F5A623;color:#0A1422;box-shadow:0 8px 20px rgba(10,20,34,.3)}
+#ed-ib{padding:0;background:transparent;box-shadow:none;gap:6px}
+#ed-ib button{background:#F5A623;color:#0A1422;box-shadow:0 8px 20px rgba(10,20,34,.3)}
+html.ed-on :is(h1,h2,h3,h4)[contenteditable="true"]{outline:1px dashed #F5A623;outline-offset:4px;border-radius:4px;cursor:text!important}
+html.ed-on :is(h1,h2,h3,h4)[contenteditable="true"]:focus{outline:2px solid #F5A623}
+html.ed-on img{outline:1px dashed #F5A623;outline-offset:-1px}
+html.ed-on .x-bot{display:none!important}
+html.ed-on,html.ed-on *{cursor:auto!important}
+html.ed-on #ed-bar button,html.ed-on #ed-hb,html.ed-on #ed-ib button{cursor:pointer!important}
+</style>
+<div id="ed-bar">
+  <button id="ed-tog" type="button">&#9998; Edit page</button>
+  <button class="ed-x" id="ed-exp" type="button">Export HTML</button>
+  <button class="ed-x" id="ed-rst" type="button">Reset edits</button>
+</div>
+<button id="ed-hb" type="button">&#9998; Edit heading</button>
+<div id="ed-ib"><button id="ed-up" type="button">&#128444; Upload image</button><button id="ed-url" type="button">&#128279; Image URL</button></div>
+<input id="ed-file" type="file" accept="image/*" hidden>
+<script id="ed-js">
+(function(){
+  var GATE=false; /* set true to show the editor only on pages opened with ?edit */
+  if(GATE&&!/[?&]edit/.test(location.search))return;
+  var KEY='bbt-edit:'+location.pathname,H='h1,h2,h3,h4',SKIP='#ed-bar,#ed-hb,#ed-ib',on=false,ch=null,ci=null,t1,t2,st;
+  var root=document.documentElement,hb=document.getElementById('ed-hb'),ib=document.getElementById('ed-ib'),file=document.getElementById('ed-file');
+  function heads(){return[].slice.call(document.querySelectorAll(H)).filter(function(e){return!e.closest(SKIP)})}
+  function imgs(){return[].slice.call(document.querySelectorAll('img')).filter(function(e){return!e.closest(SKIP)})}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({h:heads().map(function(e){return e.innerHTML}),i:imgs().map(function(e){return e.getAttribute('src')})}))}catch(e){}}
+  function load(){try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(!s)return;
+    heads().forEach(function(e,i){if(s.h[i]!=null)e.innerHTML=s.h[i]});
+    imgs().forEach(function(e,i){if(s.i[i]&&s.i[i]!==e.getAttribute('src')){e.removeAttribute('srcset');e.src=s.i[i]}})}catch(e){}}
+  function later(){clearTimeout(st);st=setTimeout(save,400)}
+  function hideAll(){hb.style.display='none';ib.style.display='none'}
+  function setEdit(v){on=v;root.classList.toggle('ed-on',v);
+    heads().forEach(function(e){if(v)e.setAttribute('contenteditable','true');else e.removeAttribute('contenteditable')});
+    document.getElementById('ed-tog').innerHTML=v?'&#10003; Done':'&#9998; Edit page';hideAll();if(!v)save()}
+  function showH(h){ch=h;var r=h.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    hb.style.display='block';hb.style.top=Math.max(8,r.top-14)+'px';hb.style.left=Math.max(8,Math.min(innerWidth-hb.offsetWidth-8,r.right-hb.offsetWidth))+'px'}
+  function showI(im){ci=im;var r=im.getBoundingClientRect();if(r.width<24||r.bottom<0||r.top>innerHeight)return;
+    ib.style.display='flex';ib.style.top=Math.max(8,r.top+8)+'px';ib.style.left=Math.max(8,Math.min(innerWidth-ib.offsetWidth-8,r.right-ib.offsetWidth-8))+'px'}
+  document.addEventListener('mouseover',function(e){if(!on)return;var t=e.target;if(!t.closest)return;
+    if(t.closest('#ed-hb')||t.closest('#ed-ib')){clearTimeout(t1);clearTimeout(t2);return}
+    var h=t.closest(H),im=t.closest('img');
+    if(h&&!h.closest(SKIP)){clearTimeout(t1);showH(h)}else{t1=setTimeout(function(){hb.style.display='none'},250)}
+    if(im&&!im.closest(SKIP)){clearTimeout(t2);showI(im)}else{t2=setTimeout(function(){ib.style.display='none'},250)}});
+  addEventListener('scroll',function(){if(on)hideAll()},{passive:true});addEventListener('resize',hideAll);
+  hb.onclick=function(){if(!ch)return;ch.focus();var r=document.createRange();r.selectNodeContents(ch);var s=getSelection();s.removeAllRanges();s.addRange(r);hb.style.display='none'};
+  document.getElementById('ed-up').onclick=function(){file.click()};
+  file.onchange=function(){var f=file.files[0];if(!f||!ci)return;var rd=new FileReader(),im=ci;
+    rd.onload=function(){im.removeAttribute('srcset');im.src=rd.result;save();hideAll()};rd.readAsDataURL(f);file.value=''};
+  document.getElementById('ed-url').onclick=function(){if(!ci)return;var u=prompt('Paste the image URL or path (e.g. assets/new.jpg):',ci.getAttribute('src')||'');
+    if(u){ci.removeAttribute('srcset');ci.src=u.trim();save();hideAll()}};
+  document.addEventListener('keydown',function(e){if(on&&e.key==='Enter'&&e.target.closest&&e.target.closest(H)){e.preventDefault();e.target.blur()}});
+  document.addEventListener('paste',function(e){if(on&&e.target.closest&&e.target.closest(H)){e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text/plain'))}});
+  document.addEventListener('input',function(e){if(on&&e.target.closest&&e.target.closest(H))later()});
+  document.addEventListener('click',function(e){if(on&&e.target.closest&&e.target.closest('a')&&!e.target.closest(SKIP))e.preventDefault()},true);
+  document.getElementById('ed-tog').onclick=function(){setEdit(!on)};
+  document.getElementById('ed-rst').onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+  document.getElementById('ed-exp').onclick=function(){
+    var c=document.documentElement.cloneNode(true);c.classList.remove('ed-on');
+    ['#ed-bar','#ed-hb','#ed-ib','#ed-file','#ed-style','#ed-js'].forEach(function(s){var n=c.querySelector(s);if(n)n.remove()});
+    c.querySelectorAll('[contenteditable]').forEach(function(n){n.removeAttribute('contenteditable')});
+    var b=new Blob(['<!DOCTYPE html>\n'+c.outerHTML],{type:'text/html'}),a=document.createElement('a');
+    a.href=URL.createObjectURL(b);a.download='pseb-deploy-bootcamps-edited.html';document.body.appendChild(a);a.click();a.remove()};
+  load();
+})();
+</script>
+<!-- BBT-EDITOR:END -->
